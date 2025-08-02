@@ -1,0 +1,220 @@
+---
+// GalerieScrollPin.astro
+---
+
+<!-- Section avant la galerie -->
+<section class="h-screen flex items-center justify-center bg-gray-900">
+    <div class="text-center text-white">
+        <h1 class="text-6xl font-bold mb-4">Notre Cabinet</h1>
+        <p class="text-xl opacity-80">Découvrez nos espaces dédiés à votre bien-être</p>
+        <div class="scroll-down mt-8">
+            <span class="text-sm">Faites défiler pour découvrir</span>
+            <div class="arrow mt-2 mx-auto w-6 h-6 border-r-2 border-b-2 border-white transform rotate-45"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Panneau 1 - Salle de rééducation -->
+<section id="panel-1" class="panel h-screen flex items-center justify-center text-white relative overflow-hidden">
+    <div class="absolute inset-0">
+        <img src="/gallerie1.jpg" alt="Salle de rééducation" class="w-full h-full object-cover opacity-60">
+    </div>
+    <div class="relative z-10 text-center max-w-4xl px-8">
+        <div class="line line-1 h-2 bg-white mb-8 mx-auto"></div>
+        <h2 class="text-5xl font-bold mb-6">Salle de Rééducation</h2>
+        <p class="text-xl leading-relaxed max-w-3xl mx-auto">
+            Notre salle de rééducation est équipée des dernières technologies pour vous offrir des soins de qualité. 
+            Espace lumineux et moderne, conçu pour optimiser votre récupération dans les meilleures conditions.
+        </p>
+    </div>
+</section>
+
+<!-- Panneau 2 - Équipements -->
+<section id="panel-2" class="panel h-screen flex items-center justify-center text-white relative overflow-hidden">
+    <div class="absolute inset-0">
+        <img src="/gallerie2.jpg" alt="Équipements professionnels" class="w-full h-full object-cover opacity-60">
+    </div>
+    <div class="relative z-10 text-center max-w-4xl px-8">
+        <div class="line line-2 h-2 bg-white mb-8 mx-auto"></div>
+        <h2 class="text-5xl font-bold mb-6">Équipements Professionnels</h2>
+        <p class="text-xl leading-relaxed max-w-3xl mx-auto">
+            Matériel de pointe et technologies avancées pour des traitements efficaces. 
+            Chaque équipement est soigneusement sélectionné pour garantir des résultats optimaux et votre confort.
+        </p>
+    </div>
+</section>
+
+<!-- Panneau 3 - Espace consultation -->
+<section id="panel-3" class="panel h-screen flex items-center justify-center text-white relative overflow-hidden">
+    <div class="absolute inset-0">
+        <img src="/gallerie3.jpg" alt="Espace consultation" class="w-full h-full object-cover opacity-60">
+    </div>
+    <div class="relative z-10 text-center max-w-4xl px-8">
+        <div class="line line-3 h-2 bg-white mb-8 mx-auto"></div>
+        <h2 class="text-5xl font-bold mb-6">Espace Consultation</h2>
+        <p class="text-xl leading-relaxed max-w-3xl mx-auto">
+            Un environnement calme et professionnel pour vos consultations. 
+            Espace intimiste où nous prenons le temps d'écouter vos besoins et d'établir un plan de traitement personnalisé.
+        </p>
+    </div>
+</section>
+
+<!-- Panneau 4 - Accueil -->
+<section id="panel-4" class="panel h-screen flex items-center justify-center text-white relative overflow-hidden">
+    <div class="absolute inset-0">
+        <img src="/gallerie4.jpg" alt="Espace accueil" class="w-full h-full object-cover opacity-60">
+    </div>
+    <div class="relative z-10 text-center max-w-4xl px-8">
+        <div class="line line-4 h-2 bg-white mb-8 mx-auto"></div>
+        <h2 class="text-5xl font-bold mb-6">Accueil Chaleureux</h2>
+        <p class="text-xl leading-relaxed max-w-3xl mx-auto">
+            Dès votre arrivée, vous êtes accueilli dans un cadre moderne et apaisant. 
+            Notre espace d'accueil a été pensé pour vous mettre à l'aise avant votre séance.
+        </p>
+    </div>
+</section>
+
+<!-- Section après la galerie -->
+<section class="h-screen flex items-center justify-center bg-gray-800 text-white">
+    <div class="text-center">
+        <h2 class="text-5xl font-bold mb-6">Prêt à Commencer ?</h2>
+        <p class="text-xl mb-8">Prenez rendez-vous dès maintenant</p>
+        <button class="bg-pink hover:scale-110 px-8 py-4 rounded-xl text-lg font-semibold transition-transform">
+            Prendre Rendez-vous
+        </button>
+    </div>
+</section>
+
+
+<style>
+    .line {
+        width: 100%;
+        max-width: 300px;
+        height: 8px;
+        position: relative;
+        display: inline-block;
+        transform-origin: left center;
+    }
+    
+    .scroll-down {
+        animation: bounce 2s infinite;
+    }
+    
+    @keyframes bounce {
+        0%, 20%, 50%, 80%, 100% {
+            transform: translateY(0);
+        }
+        40% {
+            transform: translateY(-10px);
+        }
+        60% {
+            transform: translateY(-5px);
+        }
+    }
+    
+    .panel {
+        position: relative;
+    }
+    
+    nav a.active {
+        opacity: 1 !important;
+        text-decoration: underline;
+    }
+</style>
+
+<script>
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
+
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+// Animation ligne panneau 1
+gsap.from(".line-1", {
+    scrollTrigger: {
+        trigger: "#panel-1", // Changer le trigger
+        scrub: true,
+        pin: true, // Ajouter cette ligne
+        start: "top top", // Changer le start
+        end: "+=100%"
+    },
+    scaleX: 0,
+    transformOrigin: "left center",
+    ease: "none"
+});
+
+// Animation panneau 2 - Épinglé avec ligne
+gsap.from(".line-2", {
+    scrollTrigger: {
+        trigger: "#panel-2",
+        scrub: true,
+        pin: true,
+        start: "top top",
+        end: "+=100%"
+    },
+    scaleX: 0,
+    transformOrigin: "left center",
+    ease: "none"
+});
+
+// Animation panneau 3 - Ligne simple
+gsap.from(".line-3", {
+    scrollTrigger: {
+        trigger: "#panel-3",
+        scrub: true,
+        pin: true,
+        start: "top top",
+        end: "+=100%"
+    },
+    scaleX: 0,
+    transformOrigin: "left center",
+    ease: "none"
+});
+
+// Animation panneau 4 - Épinglé avec ligne
+gsap.from(".line-4", {
+    scrollTrigger: {
+        trigger: "#panel-4",
+        scrub: true,
+        pin: true,
+        start: "top top",
+        end: "+=100%"
+    },
+    scaleX: 0,
+    transformOrigin: "left center",
+    ease: "none"
+});
+
+// Navigation
+const links = gsap.utils.toArray("nav a");
+
+links.forEach(a => {
+    const element = document.querySelector(a.getAttribute("href"));
+    const linkST = ScrollTrigger.create({
+        trigger: element,
+        start: "top top"
+    });
+    
+    ScrollTrigger.create({
+        trigger: element,
+        start: "top center",
+        end: "bottom center",
+        onToggle: self => self.isActive && setActive(a)
+    });
+    
+    a.addEventListener("click", e => {
+        e.preventDefault();
+        gsap.to(window, {
+            duration: 1, 
+            scrollTo: linkST.start, 
+            overwrite: "auto"
+        });
+    });
+});
+
+function setActive(link) {
+    links.forEach(el => el.classList.remove("active"));
+    link.classList.add("active");
+}
+
+</script>

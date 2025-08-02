@@ -1,6 +1,8 @@
 ---
 import Navbar from '../components/Navbar.astro'
 import Footer from '../components/Footer.astro'
+import Slide from '../components/Slide.astro'
+import Carousel3D from '../components/Carousel3D.astro'
 ---
 <!doctype html>
 <html lang="en">
@@ -9,15 +11,16 @@ import Footer from '../components/Footer.astro'
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>my Fisio</title>
 	</head>
-	<body class="flex flex-col min-h-screen bg-gray-200">
+	<body class="flex flex-col min-h-screen bg-gray-800">
 		<Navbar/>
-		<main class="flex-1 px-4 py-6">
+		<main class="flex-1 ">
+			
 			<slot />
+			<Carousel3D />
 		</main>
-		<Footer />
-		
+		<Footer />	
 	</body>
 </html>
 

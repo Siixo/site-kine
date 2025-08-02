@@ -5,30 +5,52 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout>
-	<h1 class="text-6xl text-center">LA THÉRAPEUTE</h1>
-	<div class="max-w-sm mx-auto mt-8">
+	<section class="hero-section relative w-full h-screen overflow-hidden mb-64">
+		<img class="hero-image absolute top-0 left-0 w-full h-full object-cover fade-bottom opacity-80" src="/hero.jpeg">
+		<div class="hero-text relative z-10 flex flex-col h-full px-4 mt-64 ml-96 
+		font-bold text-pink font-open">
+        		<h1 class="text-8xl">Leila Foinant</h1>
+        		<h2 class="text-7xl">Kinésithérapeute</h2>
+	</section >
+
+	<section class="relative h-screen overflow-hidden" id="therapeutes">
+    <div class="sticky top-0 h-screen flex items-center justify-center">
+        <div class="flex flex-col w-full max-w-7xl mx-auto relative" id="slides-container">
+            <!-- Slide 1 -->
+            <div class="slide flex gap-12 items-center">
+                <img class="rounded-2xl w-1/3" src="/portraitLeila.png" />
+                <div class="text-white w-2/3">
+                    <h1 class="text-6xl font-open mt-4">LA THÉRAPEUTE</h1>
+                    <p class="mt-6 text-xl">Diplômée en 2021…</p>
+                </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="slide flex gap-12 items-center absolute inset-0 opacity-0">
+                <img class="rounded-2xl w-1/3" width="575px" height="702px" src="/doggo.jpg" />
+                <div class="text-white w-2/3">
+                    <h1 class="text-6xl font-open mt-4">LE THÉRAPEUTE</h1>
+                    <p class="mt-6 text-xl">Diplômé en 2019…</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+	<div class="max-w-3xl mx-auto mt-8">
 		<span class="flex items-center">
-			<span class="h-px flex-1 bg-gray-800 mt-4"></span>
+			<span class="h-px flex-1 bg-white mt-4"></span>
 		</span>
 	</div>
 
-	<h1 class="text-center text-4xl mt-6 text-gray-800">Diplômée en 2021 de <br/>l’Université Internationale de Catalogne</h1>
-	<h2 class="text-center mt-4">Patientèle variée, prise en charge avec orientation en traumatologie, rhumatologie, sport. <br/>
-Possibilité d’effectuer des soins à domiciles, prise de rdv par téléphone.</h2>
-	<div class="max-w-sm mx-auto mt-8">
-		<span class="flex items-center">
-			<span class="h-px flex-1 bg-gray-800 mt-4"></span>
-		</span>
-	</div>
-	<section class="relative max-w-4xl mx-auto px-4 py-16">
+	<section class="relative max-w-4xl mx-auto px-4 py-16 font-open">
 		<!-- Vertical line (desktop only) -->
-		<div class="hidden md:block absolute left-1/2 top-0 h-full w-1 bg-gray-300 -translate-x-1/2"></div>
+		<div class="hidden md:block absolute left-1/2 top-0 h-full w-px bg-gray-300 -translate-x-1/2"></div>
 
 		<!-- Timeline Item 1 -->
 		<div class="relative mb-20 md:flex md:items-center">
 			<!-- Left (date) -->
 			<div class="md:w-1/2 md:pr-8 text-right mb-4 md:mb-0">
-			<h3 class="text-lg font-semibold text-gray-800">2025</h3>
+			<h3 class="text-xl font-semibold text-white">2025</h3>
 			</div>
 
 			<!-- Dot (centered) -->
@@ -36,9 +58,11 @@ Possibilité d’effectuer des soins à domiciles, prise de rdv par téléphone.
 
 			<!-- Right (content) -->
 			<div class="md:w-1/2 md:pl-8">
-			<div class="bg-pink p-4 rounded-md shadow text-md text-white transition-transform hover:scale-120 origin-left">
-				La cervicalgie en kinésithérapie : <br/>
-				Raisonnement clinique appliqué – PT
+			<div class="right bg-pink p-4 rounded-md shadow text-md text-white transition-transform hover:scale-120 origin-left">
+				<ul class="list-disc word-break ml-2">
+					<li>La cervicalgie en kinésithérapie : <br/> Raisonnement clinique appliqué – PT</li>
+					
+				</ul>
 			</div>
 			</div>
 		</div>
@@ -47,7 +71,7 @@ Possibilité d’effectuer des soins à domiciles, prise de rdv par téléphone.
 		<div class="relative mb-20 md:flex md:items-center md:flex-row-reverse">
 			<!-- Left (date) -->
 			<div class="md:w-1/2 md:pl-8 mb-4 md:mb-0">
-			<h3 class="text-lg font-semibold text-gray-800">2024</h3>
+			<h3 class="text-xl font-semibold text-white">2024</h3>
 			</div>
 
 			<!-- Dot (centered) -->
@@ -55,8 +79,10 @@ Possibilité d’effectuer des soins à domiciles, prise de rdv par téléphone.
 
 			<!-- Right (content) -->
 			<div class="md:w-1/2 md:pr-8">
-			<div class="bg-pink p-4 rounded-md shadow text-md text-white transition-transform hover:scale-120 origin-right">
-				-Optimiser la rééducation du genou non traumatique – Training Thérapie
+			<div class="left bg-pink p-4 rounded-md shadow text-md text-white transition-transform hover:scale-120 origin-right">
+				<ul class="list-disc ml-2">
+					<li>Optimiser la rééducation du genou non traumatique – Training Thérapie</li>
+				</ul>
 			</div>
 			</div>
 		</div>
@@ -64,7 +90,7 @@ Possibilité d’effectuer des soins à domiciles, prise de rdv par téléphone.
 		<div class="relative mb-20 md:flex md:items-center">
 			<!-- Left (date) -->
 			<div class="md:w-1/2 md:pr-8 text-right mb-4 md:mb-0">
-			<h3 class="text-lg font-semibold text-gray-800">2023</h3>
+			<h3 class="text-xl font-semibold text-white">2023</h3>
 			</div>
 
 			<!-- Dot (centered) -->
@@ -72,10 +98,12 @@ Possibilité d’effectuer des soins à domiciles, prise de rdv par téléphone.
 
 			<!-- Right (content) -->
 			<div class="md:w-1/2 md:pl-8">
-			<div class="bg-pink p-4 rounded-md shadow text-md text-white transition-transform hover:scale-120 origin-left">
-				– Planifier la rééducation –  <br/>
-				– Perfectionner la rééducation de l’épaule <br />
-				– La rééducation de l’épaule
+			<div class="right bg-pink p-4 rounded-md shadow text-md text-white transition-transform hover:scale-120 origin-left">
+				<ul class="list-disc ml-2">
+					<li>Planifier la rééducation</li>
+					<li>Perfectionner la rééducation de l’épaule</li>
+					<li>La rééducation de l’épaule</li>
+				</ul>
 			</div>
 			</div>
 		</div>
@@ -83,7 +111,7 @@ Possibilité d’effectuer des soins à domiciles, prise de rdv par téléphone.
 		<div class="relative mb-20 md:flex md:items-center md:flex-row-reverse">
 			<!-- Left (date) -->
 			<div class="md:w-1/2 md:pl-8 mb-4 md:mb-0">
-			<h3 class="text-lg font-semibold text-gray-800">2022</h3>
+			<h3 class="text-xl font-semibold text-white">2022</h3>
 			</div>
 
 			<!-- Dot (centered) -->
@@ -91,16 +119,18 @@ Possibilité d’effectuer des soins à domiciles, prise de rdv par téléphone.
 
 			<!-- Right (content) -->
 			<div class="md:w-1/2 md:pr-8">
-			<div class="bg-pink p-4 rounded-md shadow text-md text-white transition-transform hover:scale-120 origin-right">
-				– Rééducation vestibulaire – École d’Assas <br />
-				– Les 100 meilleurs exos pour vos patients – ITMP
+			<div class="left bg-pink p-4 rounded-md shadow text-md text-white transition-transform hover:scale-120 origin-right">
+				<ul class="list-disc ml-2">
+					<li>Rééducation vestibulaire – École d’Assas</li>
+					<li>Les 100 meilleurs exos pour vos patients – ITMP</li>
+				</ul>
 			</div>
 			</div>
 		</div>
 		<div class="relative mb-20 md:flex md:items-center">
 			<!-- Left (date) -->
 			<div class="md:w-1/2 md:pr-8 text-right mb-4 md:mb-0">
-			<h3 class="text-lg font-semibold text-gray-800">2021</h3>
+			<h3 class="text-xl font-semibold text-white">2021</h3>
 			</div>
 
 			<!-- Dot (centered) -->
@@ -108,11 +138,17 @@ Possibilité d’effectuer des soins à domiciles, prise de rdv par téléphone.
 
 			<!-- Right (content) -->
 			<div class="md:w-1/2 md:pl-8">
-			<div class="bg-pink p-4 rounded-md shadow text-md text-white transition-transform hover:scale-120 origin-left">
-				-Trigger Points – UIC Barcelona <br/>
-				-Kinesio Taping – UIC Barcelona <br/>
-				-Inhibition motrice – Physio Académie <br/>
-				-Fisioterapia – UIC Barcelona
+			<div class="right bg-pink p-4 rounded-md shadow text-md text-white transition-transform hover:scale-120 origin-left">
+				<ul class="list-disc ml-2">
+					<li>Trigger Points – UIC Barcelona</li>
+					<li>Kinesio Taping – UIC Barcelona</li>
+					<li>Inhibition motrice – Physio Académie</li>
+					<li>Fisioterapia – UIC Barcelona</li>
+				</ul>
+				
+				 
+				 
+				
 
 			</div>
 			</div>
@@ -125,11 +161,111 @@ Possibilité d’effectuer des soins à domiciles, prise de rdv par téléphone.
 		</span>
 	</div>
 
-	<h1 class="text-center text-3xl mt-2">Langues parlées:</h1>
-	<p class="text-center mt-2 text-md">Français <br/>Anglais<br/>Espagnol Catalan</p>
+	<div class="max-w-sm mx-auto">
+		<span class="flex items-center">
+			<span class="h-px flex-1 bg-white"></span>
+		</span>
+	</div>
+
+	<div class="text-white">
+		<h1 class="text-center text-3xl mt-4 mb-4 underline">Langues parlées:</h1>
+		<div class="flex justify-center gap-12">
+			<p>Français</p>
+			<p>Anglais</p>
+			<p>Espagnol Catalan</p>
+		</div>
+		
+	</div>
+
+	<div class="max-w-3xl mx-auto mt-8">
+		<span class="flex items-center">
+			<span class="h-px flex-1 bg-white mt-4"></span>
+		</span>
+	</div>
 	
 
 
 
+<script>
+	import { gsap } from "gsap";
+	import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+gsap.registerPlugin(ScrollTrigger);
+
+// Parallaxe lente sur le texte
+gsap.to(".hero-text", {
+  y: 400,
+  ease: "none",
+  scrollTrigger: {
+    trigger: ".hero-section",
+    start: "top top",
+    end: "bottom top",
+    scrub: true,
+  }
+});
+
+gsap.to(".hero-image", {
+  y: 100,
+  scale: 1.1,
+  ease: "none",
+  scrollTrigger: {
+    trigger: ".hero-section",
+    start: "top top",
+    end: "bottom top",
+    scrub: true,
+  }
+});
+gsap.registerPlugin(ScrollTrigger);
+const slides = gsap.utils.toArray("#slides-container .slide");
+
+gsap.timeline({
+  scrollTrigger: {
+    trigger: "#therapeutes",
+    start: "top top",
+    end: "+=200%", // ou "bottom bottom" selon l'effet voulu
+    scrub: 1, // légère inertie pour plus de fluidité
+    pin: true,
+  }
+})
+.to(slides[0], { opacity: 0, duration: 1 }, 0)
+.to(slides[1], { opacity: 1, duration: 1 }, 0);
+
+
+gsap.registerPlugin(ScrollTrigger);
+
+// Cartes à gauche (depuis la gauche)
+gsap.utils.toArray(".left").forEach(card => {
+  gsap.from(card, {
+    x: "-100vw",
+    opacity: 0,
+    ease: "power3.out",
+    scrollTrigger: {
+      trigger: card,
+      start: "top 100%",
+      end: "top 60%",
+	  scrub: true,
+      toggleActions: "play none none reverse"
+    }
+  });
+});
+
+// Cartes à droite (depuis la droite)
+gsap.utils.toArray(".right").forEach(card => {
+  gsap.from(card, {
+    x: "100vw",
+    opacity: 0,
+    ease: "power3.out",
+    scrollTrigger: {
+      trigger: card,
+      start: "top 100%",
+      end: "top 70%",
+	  scrub: true,
+      toggleActions: "play none none reverse"
+    }
+  });
+});
+
+
+
+</script>
 </Layout>
